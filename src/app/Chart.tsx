@@ -50,13 +50,15 @@ export function Chart({ flights, primary, quantity, unit }: Props) {
   const t0 = -1;
   const t1 = niceMax(endTime, 8);
   const all = shown.flatMap(values);
-  const y1 = niceMax(Math.max(...all) * 1.04, 6);
-  const y0 = quantity === 'altitude' ? 0 : -niceMax(Math.max(0, -Math.min(...all)) * 1.04 || 1, 3);
+  const yCount = Math.max(3, Math.floor(plotH / 56));
+  const y1 = niceMax(Math.max(...all) * 1.04, yCount);
+  const yStep = niceTicks(0, y1, yCount)[1];
+  const y0 = Math.min(0, Math.floor(Math.min(...all) / yStep) * yStep);
 
   const x = linear(t0, t1, MARGIN.left, MARGIN.left + plotW);
   const y = linear(y0, y1, MARGIN.top + plotH, MARGIN.top);
   const xTicks = niceTicks(0, t1, Math.max(3, Math.floor(plotW / 90)));
-  const yTicks = niceTicks(y0, y1, Math.max(3, Math.floor(plotH / 56)));
+  const yTicks = niceTicks(y0, y1, Math.round(yCount * (y1 - y0) / y1));
 
   const path = (f: Flight) => {
     const ys = values(f);

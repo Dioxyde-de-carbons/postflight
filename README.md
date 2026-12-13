@@ -28,6 +28,8 @@ Ejection-charge spikes in the baro data are filtered out before anything is meas
 
 ## In the browser
 
+![A logged flight and its OpenRocket sim on one chart, with the events marked and the comparison beside it](docs/screenshots/desktop-flight.png)
+
 Run `npm run dev`, then drop one or more logs on the page. Your files stay on your computer; nothing is uploaded.
 
 - The chart shows altitude or velocity against time from liftoff, with every flight lined up at liftoff and the events marked.
