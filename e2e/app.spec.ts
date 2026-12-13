@@ -14,8 +14,11 @@ test('the empty page explains itself and passes axe', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Drop an altimeter log here to see the flight.' })).toBeVisible();
   await axe(page);
   await noSideScroll(page);
-  await page.evaluate(() => document.fonts.ready);
-  expect(await page.evaluate(() => document.fonts.check('600 16px "Archivo Variable"'))).toBe(true);
+  const faces = await page.evaluate(async () => {
+    await document.fonts.ready;
+    return [...document.fonts].map((f) => `${f.family} ${f.status}`);
+  });
+  expect(faces, faces.join('; ')).toContain('Archivo Variable loaded');
 });
 
 test('the sample flight shows events, the sim comparison and a readable chart', async ({ page }) => {
