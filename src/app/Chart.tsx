@@ -93,18 +93,20 @@ export function Chart({ flights, primary, quantity, unit }: Props) {
   };
 
   const unitLabel = quantity === 'altitude' ? unit : `${unit}/s`;
-  const readout = cursor === null ? null : shown.map((f) => {
-    const i = nearestIndex(f.plot.time, cursor);
-    return { f, value: values(f)[i], inside: cursor >= f.plot.time[0] && cursor <= f.plot.time[f.plot.time.length - 1] };
-  });
+  const readout = cursor === null ? null : {
+    time: cursor,
+    rows: shown
+      .filter((f) => cursor >= f.plot.time[0] && cursor <= f.plot.time[f.plot.time.length - 1])
+      .map((f) => ({ f, value: values(f)[nearestIndex(f.plot.time, cursor)] })),
+  };
 
   return (
     <figure class="chart" ref={box}>
       <figcaption class="readout" aria-live="polite">
         {readout
           ? <>
-              <span class="readout-time">{cursor!.toFixed(2)} s</span>
-              {readout.filter((r) => r.inside).map((r) => (
+              <span class="readout-time">{readout.time.toFixed(2)} s</span>
+              {readout.rows.map((r) => (
                 <span key={r.f.id} class="readout-item">
                   <i style={{ background: r.f.color }} />{r.f.name} <b>{r.value.toFixed(quantity === 'altitude' ? 0 : 1)} {unitLabel}</b>
                 </span>
@@ -143,11 +145,11 @@ export function Chart({ flights, primary, quantity, unit }: Props) {
         {shown.map((f) => (
           <path key={`${f.id}-${quantity}-${unit}`} class={f.isSim ? 'trace sim' : 'trace'} d={path(f)} stroke={f.color} pathLength={f.isSim ? undefined : 1} />
         ))}
-        {cursor !== null && (
+        {readout && (
           <g class="cursor">
-            <line x1={x(cursor)} x2={x(cursor)} y1={MARGIN.top} y2={MARGIN.top + plotH} />
-            {readout!.filter((r) => r.inside).map((r) => (
-              <circle key={r.f.id} cx={x(cursor)} cy={y(r.value)} r={4} fill={r.f.color} />
+            <line x1={x(readout.time)} x2={x(readout.time)} y1={MARGIN.top} y2={MARGIN.top + plotH} />
+            {readout.rows.map((r) => (
+              <circle key={r.f.id} cx={x(readout.time)} cy={y(r.value)} r={4} fill={r.f.color} />
             ))}
           </g>
         )}
