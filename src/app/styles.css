@@ -9,7 +9,6 @@
   color: var(--ink);
   background: var(--sky);
   font: 400 15px/1.5 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
-  font-stretch: 100%;
   -webkit-font-smoothing: antialiased;
 }
 
