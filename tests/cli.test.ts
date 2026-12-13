@@ -39,8 +39,8 @@ describe('cli', () => {
   it('prints meters and the sim comparison', () => {
     const r = call(['f.pf2', '--units', 'm', '--sim', 'sim.csv'], files);
     expect(r.out).toMatch(/ m at /);
-    expect(r.out).toMatch(/Against the sim: apogee -\d/);
-    expect(r.out).toMatch(/drag compared with the sim/);
+    expect(r.out).toMatch(/Flight against the sim\nApogee +-\d/);
+    expect(r.out).toMatch(/Drag in the coast +[-+]\d/);
   });
 
   it('prints JSON', () => {

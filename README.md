@@ -4,7 +4,7 @@ Read a rocket altimeter log, find the flight events, and compare the flight with
 
 Every altimeter maker ships its own viewer, and each one reads only its own files. Postflight reads them all in one place, so you can line up two flights, or a flight and its sim, without rebuilding the chart in a spreadsheet.
 
-**Status:** early. The parsing and analysis core works and is tested. The command-line tool works; the browser app is next.
+**Status:** early. The browser app and the command-line tool both work and are tested. Real logs from more altimeters are the next step.
 
 ## What it reads
 
@@ -26,6 +26,17 @@ Dedicated readers for Raven, Eggtimer, RRC3, Altus Metrum and Jolly Logic come o
 
 Ejection-charge spikes in the baro data are filtered out before anything is measured.
 
+## In the browser
+
+Run `npm run dev`, then drop one or more logs on the page. Your files stay on your computer; nothing is uploaded.
+
+- The chart shows altitude or velocity against time from liftoff, with every flight lined up at liftoff and the events marked.
+- Point at the chart, or focus it and use the arrow keys, to read each flight's value at that moment.
+- Drop an OpenRocket export next to a flight and the panel shows how the flight compares with the sim.
+- When a CSV's header doesn't say which column is which, Postflight asks you to pick the time and altitude columns.
+
+**Load a sample flight** on the empty page opens a simulated StratoLogger log and an OpenRocket export to try it with.
+
 ## Command line
 
 ```
@@ -35,25 +46,34 @@ postflight flight.pf2 --json
 ```
 
 ```
+$ postflight sample-flight.pf2 --sim sample-sim.csv
 Source           PerfectFlite SLCF (20 Hz)
-Apogee           3237 ft at 12.20 s
-Max velocity     713.0 ft/s at 1.50 s
+Apogee           2962 ft at 11.65 s
+Max velocity     697.0 ft/s at 1.50 s
 Burnout (est.)   1.50 s
-Main deployment  46.35 s
+Main deployment  42.35 s
 Drogue descent   82.0 ft/s
 Main descent     19.7 ft/s
-Landing          70.20 s
-Logged: Drogue   12.37 s
-Logged: Main     46.09 s
+Landing          66.15 s
+Logged: Drogue   11.71 s
+Logged: Main     42.07 s
+
+Flight against the sim
+Apogee             -6.7%
+Max velocity       -2.2%
+Time to apogee     0.25 s earlier
+Drag in the coast  +17.1%
 ```
 
-Times are from liftoff. The example is a simulated flight from the test suite.
+Times are from liftoff. Both files are the samples in `public/samples`, made by the flight model in the test suite.
 
 ## Develop
 
 ```
 npm install
-npm test
+npm run dev        # the browser app
+npm test           # unit and component tests
+npm run test:e2e   # browser tests, after npx playwright install
 ```
 
 Units inside the code are SI: seconds, meters, m/s, m/s².

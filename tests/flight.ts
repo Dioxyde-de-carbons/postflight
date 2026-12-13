@@ -90,3 +90,19 @@ export function toPf2(f: SimulatedFlight, events = true): string {
     `${t.toFixed(2)}, ${Math.round(f.altitude[i] / FT)}, ${Math.round(f.velocity[i] / FT)}, 76.41, 8.20`);
   return [...head, ...rows].join('\r\n');
 }
+
+/** The same flight written the way OpenRocket exports a simulation, starting at liftoff. */
+export function toOpenRocketCsv(f: SimulatedFlight, padSeconds = 2): string {
+  const at = (t: number) => (t - padSeconds).toFixed(3);
+  const head = [
+    '# Sample rocket: Simulation 1',
+    '# Event LIFTOFF occurred at t=0 seconds',
+    `# Event APOGEE occurred at t=${at(f.truth.apogeeTime)} seconds`,
+    `# Event RECOVERY_DEVICE_DEPLOYMENT occurred at t=${at(f.truth.mainTime)} seconds`,
+    `# Event GROUND_HIT occurred at t=${at(f.truth.landing)} seconds`,
+    '# Time (s),Altitude (m),Vertical velocity (m/s)',
+  ];
+  const rows = f.time.flatMap((t, i) =>
+    t < padSeconds ? [] : [`${(t - padSeconds).toFixed(3)},${f.altitude[i].toFixed(3)},${f.velocity[i].toFixed(3)}`]);
+  return [...head, ...rows].join('\n');
+}
