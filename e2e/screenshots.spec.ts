@@ -16,6 +16,6 @@ test('screenshots', async ({ page, isMobile, browserName }) => {
   const box = await chart.boundingBox();
   if (box) await page.mouse.move(box.x + box.width * 0.3, box.y + box.height / 2);
   await page.screenshot({ path: `docs/screenshots/${name}-flight.png`, fullPage: true });
-  await page.getByText('Velocity', { exact: true }).click();
+  await page.getByRole('radio', { name: 'Velocity' }).check();
   await page.screenshot({ path: `docs/screenshots/${name}-velocity.png`, fullPage: true });
 });

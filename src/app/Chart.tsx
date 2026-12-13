@@ -113,7 +113,7 @@ export function Chart({ flights, primary, quantity, unit }: Props) {
       <svg
         width={width}
         height={height}
-        tabIndex={0}
+        tabindex={0}
         role="img"
         aria-label={`${quantity === 'altitude' ? 'Altitude' : 'Vertical velocity'} against time from liftoff for ${shown.map((f) => f.name).join(' and ')}`}
         onPointerMove={(e) => setCursor(toTime(e.clientX, e.currentTarget))}

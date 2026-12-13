@@ -29,7 +29,7 @@ test('the sample flight shows events, the sim comparison and a readable chart', 
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('.readout-time')).toHaveText('0.50 s');
 
-  await page.getByText('m', { exact: true }).click();
+  await page.getByRole('radio', { name: 'm', exact: true }).check();
   await expect(page.locator('.readouts dd').nth(1)).toContainText(' m at ');
   await page.reload();
   await page.getByRole('button', { name: 'Load a sample flight' }).click();

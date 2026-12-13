@@ -25,6 +25,8 @@ jobs:
 
   browsers:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -38,11 +40,11 @@ jobs:
       - run: npx playwright test e2e/screenshots.spec.ts --project=chromium --project=mobile
         env:
           SCREENSHOTS: '1'
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: screenshots
-          path: |
-            docs/screenshots
-            test-results
-          retention-days: 7
+      - name: Publish screenshots to the ci-screenshots branch
+        if: github.event_name == 'push'
+        run: |
+          cd docs/screenshots
+          git init -q -b ci-screenshots
+          git add .
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Screenshots for ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-screenshots
