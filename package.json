@@ -1,0 +1,37 @@
+{
+  "name": "postflight",
+  "version": "0.1.0",
+  "description": "Read any rocket altimeter log, find the flight events, and compare the flight with your OpenRocket sim.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "postflight": "./dist-cli/postflight.mjs"
+  },
+  "files": [
+    "dist-cli",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build:cli": "esbuild cli/bin.ts --bundle --platform=node --format=esm --target=node20 --outfile=dist-cli/postflight.mjs --banner:js=\"#!/usr/bin/env node\"",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "fast-check": "^4.11.0",
+    "globals": "^17.15.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  }
+}
