@@ -4,6 +4,8 @@ Read a rocket altimeter log, find the flight events, and compare the flight with
 
 Every altimeter maker ships its own viewer, and each one reads only its own files. Postflight reads them all in one place, so you can line up two flights, or a flight and its sim, without rebuilding the chart in a spreadsheet.
 
+**Try it:** https://dioxyde-de-carbons.github.io/postflight/ (your files stay in the browser)
+
 **Status:** early. The browser app and the command-line tool both work and are tested. Real logs from more altimeters are the next step.
 
 ## What it reads
