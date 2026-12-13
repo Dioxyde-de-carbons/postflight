@@ -9,6 +9,7 @@ test('screenshots', async ({ page, isMobile, browserName }) => {
   if (!isMobile) await page.setViewportSize({ width: 1440, height: 900 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./');
+  await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: `docs/screenshots/${name}-empty.png` });
   await page.getByRole('button', { name: 'Load a sample flight' }).click();
   await page.getByRole('heading', { name: 'Flight against the sim' }).waitFor();

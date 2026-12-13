@@ -12,7 +12,7 @@ interface Props {
   unit: LengthUnit;
 }
 
-const MARGIN = { top: 48, right: 16, bottom: 36, left: 60 };
+const MARGIN = { top: 48, right: 16, bottom: 36, left: 72 };
 const EVENT_NAMES = { liftoff: 'Liftoff', burnout: 'Burnout', apogee: 'Apogee', main: 'Main', landing: 'Landing' } as const;
 
 function useWidth() {
@@ -104,7 +104,7 @@ export function Chart({ flights, primary, quantity, unit }: Props) {
               <span class="readout-time">{cursor!.toFixed(2)} s</span>
               {readout.filter((r) => r.inside).map((r) => (
                 <span key={r.f.id} class="readout-item">
-                  <i style={{ background: r.f.color }} />{r.f.name} {r.value.toFixed(quantity === 'altitude' ? 0 : 1)} {unitLabel}
+                  <i style={{ background: r.f.color }} />{r.f.name} <b>{r.value.toFixed(quantity === 'altitude' ? 0 : 1)} {unitLabel}</b>
                 </span>
               ))}
             </>
@@ -121,11 +121,12 @@ export function Chart({ flights, primary, quantity, unit }: Props) {
         onKeyDown={onKey}
         onBlur={() => setCursor(null)}
       >
-        <text class="axis-title" x={MARGIN.left - 8} y={MARGIN.top - 34} text-anchor="end">{unitLabel}</text>
-        {yTicks.map((v) => (
+        {yTicks.map((v, i) => (
           <g key={`y${v}`}>
             <line class={v === 0 ? 'grid zero' : 'grid'} x1={MARGIN.left} x2={MARGIN.left + plotW} y1={y(v)} y2={y(v)} />
-            <text class="tick" x={MARGIN.left - 8} y={y(v)} dy="0.32em" text-anchor="end">{v.toLocaleString('en-US')}</text>
+            <text class="tick" x={MARGIN.left - 8} y={y(v)} dy="0.32em" text-anchor="end">
+              {v.toLocaleString('en-US')}{i === yTicks.length - 1 ? ` ${unitLabel}` : ''}
+            </text>
           </g>
         ))}
         {xTicks.map((v) => (

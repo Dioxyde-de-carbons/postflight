@@ -146,8 +146,10 @@ export function App() {
                     <svg width="28" height="10" aria-hidden="true">
                       <line x1="1" x2="27" y1="5" y2="5" stroke={f.color} stroke-width="3" stroke-dasharray={f.isSim ? '6 4' : undefined} />
                     </svg>
-                    <span class="flight-name">{f.name}</span>
-                    <span class="flight-kind">{f.isSim ? 'Simulation' : 'Logged flight'}</span>
+                    <span class="flight-label">
+                      <span class="flight-name">{f.name}</span>
+                      <span class="flight-kind">{f.isSim ? 'Simulation' : 'Logged flight'}</span>
+                    </span>
                   </label>
                   <button type="button" class="quiet" onClick={() => remove(f.id)} aria-label={`Remove ${f.name}`}>Remove</button>
                 </li>
@@ -159,16 +161,28 @@ export function App() {
       ) : (
         !picker && (
           <main class="empty">
-            <h2>Drop an altimeter log here to see the flight.</h2>
-            <p>
-              Postflight reads PerfectFlite .pf2 files, OpenRocket CSV exports, GPS NMEA logs and most other CSV logs.
-              It finds liftoff, burnout, apogee, main deployment and landing, and compares the flight with your sim.
-            </p>
-            <p>Your files stay on this computer. Nothing is uploaded.</p>
-            <div class="actions">
-              {openButton}
-              <button type="button" onClick={loadSample}>Load a sample flight</button>
+            <div class="empty-text">
+              <h2>Drop an altimeter log here to see the flight.</h2>
+              <p>
+                Postflight reads PerfectFlite .pf2 files, OpenRocket CSV exports, GPS NMEA logs and most other CSV logs.
+                It finds liftoff, burnout, apogee, main deployment and landing, and compares the flight with your sim.
+              </p>
+              <p>Your files stay on this computer. Nothing is uploaded.</p>
+              <div class="actions">
+                {openButton}
+                <button type="button" onClick={loadSample}>Load a sample flight</button>
+              </div>
             </div>
+            <svg class="empty-profile" viewBox="0 0 360 220" aria-hidden="true">
+              <line class="ground" x1="10" x2="350" y1="200" y2="200" />
+              <path d="M24 200 C30 140 44 52 70 28 C80 22 88 30 96 38 L214 150 L320 200" />
+              {[[24, 'Liftoff'], [76, 'Apogee'], [214, 'Main'], [320, 'Landing']].map(([x, label]) => (
+                <g key={label}>
+                  <line x1={x} x2={x} y1="12" y2="200" />
+                  <text x={x} y="10">{label}</text>
+                </g>
+              ))}
+            </svg>
           </main>
         )
       )}

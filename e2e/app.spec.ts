@@ -14,6 +14,8 @@ test('the empty page explains itself and passes axe', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Drop an altimeter log here to see the flight.' })).toBeVisible();
   await axe(page);
   await noSideScroll(page);
+  await page.evaluate(() => document.fonts.ready);
+  expect(await page.evaluate(() => document.fonts.check('600 16px "Archivo Variable"'))).toBe(true);
 });
 
 test('the sample flight shows events, the sim comparison and a readable chart', async ({ page }) => {
