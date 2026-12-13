@@ -4,7 +4,7 @@ Read a rocket altimeter log, find the flight events, and compare the flight with
 
 Every altimeter maker ships its own viewer, and each one reads only its own files. Postflight reads them all in one place, so you can line up two flights, or a flight and its sim, without rebuilding the chart in a spreadsheet.
 
-**Status:** early. The parsing and analysis core works and is tested. The browser app and the command-line tool are next.
+**Status:** early. The parsing and analysis core works and is tested. The command-line tool works; the browser app is next.
 
 ## What it reads
 
@@ -25,6 +25,29 @@ Dedicated readers for Raven, Eggtimer, RRC3, Altus Metrum and Jolly Logic come o
 - Compared with a sim: apogee and velocity error, time-to-apogee difference, and how much more or less drag the real flight had during the coast. That last number tells you roughly how far to move the drag coefficient in OpenRocket.
 
 Ejection-charge spikes in the baro data are filtered out before anything is measured.
+
+## Command line
+
+```
+postflight flight.pf2
+postflight flight.pf2 --sim openrocket-export.csv --units m
+postflight flight.pf2 --json
+```
+
+```
+Source           PerfectFlite SLCF (20 Hz)
+Apogee           3237 ft at 12.20 s
+Max velocity     713.0 ft/s at 1.50 s
+Burnout (est.)   1.50 s
+Main deployment  46.35 s
+Drogue descent   82.0 ft/s
+Main descent     19.7 ft/s
+Landing          70.20 s
+Logged: Drogue   12.37 s
+Logged: Main     46.09 s
+```
+
+Times are from liftoff. The example is a simulated flight from the test suite.
 
 ## Develop
 
